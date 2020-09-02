@@ -42,20 +42,20 @@ async function deployDistribution(deployer, network, accounts) {
     await deployer.deploy(BAC_USDTPool, Cash.address)
     await deployer.deploy(BAC_YFIPool, Cash.address)
 
-    let dai_pool = new web3.eth.Contract(BAC_DAIPool.abi, BAC_DAIPool.address)
-    let susd_pool = new web3.eth.Contract(
+    const dai_pool = new web3.eth.Contract(BAC_DAIPool.abi, BAC_DAIPool.address)
+    const susd_pool = new web3.eth.Contract(
       BAC_SUSDPool.abi,
       BAC_SUSDPool.address,
     )
-    let usdc_pool = new web3.eth.Contract(
+    const usdc_pool = new web3.eth.Contract(
       BAC_USDCPool.abi,
       BAC_USDCPool.address,
     )
-    let usdt_pool = new web3.eth.Contract(
+    const usdt_pool = new web3.eth.Contract(
       BAC_USDTPool.abi,
       BAC_USDTPool.address,
     )
-    let yfi_pool = new web3.eth.Contract(BAC_YFIPool.abi, BAC_YFIPool.address)
+    const yfi_pool = new web3.eth.Contract(BAC_YFIPool.abi, BAC_YFIPool.address)
 
     // Deploy oracle
     if (network == 'mainnet') {
@@ -89,22 +89,4 @@ async function deployDistribution(deployer, network, accounts) {
         .send({ from: accounts[0], gas: 100000 }),
     ])
   }
-
-  await Promise.all([
-    dai_pool.methods
-      .notifyRewardAmount(fifty_thousand.toString())
-      .send({ from: accounts[0] }),
-    susd_pool.methods
-      .notifyRewardAmount(fifty_thousand.toString())
-      .send({ from: accounts[0] }),
-    usdc_pool.methods
-      .notifyRewardAmount(fifty_thousand.toString())
-      .send({ from: accounts[0] }),
-    usdt_pool.methods
-      .notifyRewardAmount(fifty_thousand.toString())
-      .send({ from: accounts[0] }),
-    yfi_pool.methods
-      .notifyRewardAmount(fifty_thousand.toString())
-      .send({ from: accounts[0] }),
-  ])
 }
